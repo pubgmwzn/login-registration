@@ -1,0 +1,613 @@
+/* ============================================================
+   MPCI PORTAL — styles.css
+   Theme: Minimalist Blue & White
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── CSS VARIABLES ───────────────────────────────────────── */
+:root {
+  --blue-900:   #0a1f44;
+  --blue-800:   #0d2d6b;
+  --blue-700:   #1a3f8f;
+  --blue-600:   #1d56c4;
+  --blue-500:   #2563eb;
+  --blue-400:   #3b82f6;
+  --blue-300:   #93c5fd;
+  --blue-200:   #bfdbfe;
+  --blue-100:   #dbeafe;
+  --blue-50:    #eff6ff;
+  --white:      #ffffff;
+  --gray-50:    #f8fafc;
+  --gray-100:   #f1f5f9;
+  --gray-200:   #e2e8f0;
+  --gray-300:   #cbd5e1;
+  --gray-400:   #94a3b8;
+  --gray-500:   #64748b;
+  --gray-700:   #334155;
+  --error:      #dc2626;
+  --success:    #16a34a;
+  --radius:     12px;
+  --shadow-sm:  0 1px 3px rgba(0, 0, 0, .06), 0 1px 2px rgba(0, 0, 0, .04);
+  --shadow-md:  0 4px 16px rgba(37, 99, 235, .10), 0 1px 4px rgba(0, 0, 0, .06);
+  --shadow-lg:  0 12px 40px rgba(37, 99, 235, .15), 0 4px 16px rgba(0, 0, 0, .08);
+}
+
+/* ── BASE ────────────────────────────────────────────────── */
+html, body {
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--gray-50);
+  color: var(--gray-700);
+}
+
+/* ── BACKGROUND GRADIENT PATTERN ────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(37, 99, 235, .07) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(59, 130, 246, .08) 0%, transparent 60%),
+    linear-gradient(160deg, #f0f6ff 0%, #ffffff 50%, #eff6ff 100%);
+  pointer-events: none;
+}
+
+/* ── PORTAL LAYOUT ───────────────────────────────────────── */
+.portal-wrap {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px 48px;
+}
+
+/* ── HEADER ──────────────────────────────────────────────── */
+.portal-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+/* ── LOGO SLOT ───────────────────────────────────────────── */
+/*
+ * Drop your logo file (logo.png) into the same folder as index.html.
+ * It will appear here automatically — no code changes needed.
+ */
+.logo-slot {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--blue-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.logo-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 18px;
+}
+
+/* ── PORTAL TITLE ────────────────────────────────────────── */
+.portal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 700;
+  color: var(--blue-800);
+  letter-spacing: -.3px;
+}
+
+.portal-subtitle {
+  font-size: 13px;
+  color: var(--gray-400);
+  font-weight: 400;
+  margin-top: -6px;
+}
+
+/* ── CARD ────────────────────────────────────────────────── */
+.card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(37, 99, 235, .08);
+  overflow: hidden;
+}
+
+/* ── TABS ────────────────────────────────────────────────── */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.tab-btn {
+  padding: 16px;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-400);
+  cursor: pointer;
+  transition: color .2s, background .2s;
+  position: relative;
+}
+
+.tab-btn::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--blue-500);
+  transform: scaleX(0);
+  transition: transform .25s ease;
+}
+
+.tab-btn.active {
+  color: var(--blue-600);
+  background: var(--blue-50);
+}
+
+.tab-btn.active::after {
+  transform: scaleX(1);
+}
+
+.tab-btn:hover:not(.active) {
+  color: var(--gray-700);
+  background: var(--gray-50);
+}
+
+/* ── FORM PANELS ─────────────────────────────────────────── */
+.panel {
+  display: none;
+  padding: 28px 28px 32px;
+}
+
+.panel.active {
+  display: block;
+}
+
+.panel-heading {
+  margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--blue-900);
+  margin-bottom: 3px;
+}
+
+.panel-heading p {
+  font-size: 12.5px;
+  color: var(--gray-400);
+}
+
+/* ── FORM GRID & ROW ─────────────────────────────────────── */
+.form-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ── FIELD ───────────────────────────────────────────────── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-700);
+  letter-spacing: .2px;
+}
+
+/* ── INPUT WRAP ──────────────────────────────────────────── */
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap input,
+.input-wrap select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--gray-300);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--gray-700);
+  background: var(--white);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.input-wrap input::placeholder {
+  color: var(--gray-400);
+  font-size: 13px;
+}
+
+.input-wrap input:focus,
+.input-wrap select:focus {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .10);
+}
+
+.input-wrap input.has-eye {
+  padding-right: 40px;
+}
+
+/* ── EYE BUTTON ──────────────────────────────────────────── */
+.eye-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  color: var(--gray-400);
+  display: flex;
+  align-items: center;
+  transition: color .2s;
+}
+
+.eye-btn:hover {
+  color: var(--blue-500);
+}
+
+.eye-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── ROLE PICKER ─────────────────────────────────────────── */
+.role-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.role-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 14px 10px;
+  border: 1.5px solid var(--gray-300);
+  border-radius: var(--radius);
+  background: var(--white);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-500);
+  transition: border-color .2s, background .2s, color .2s, box-shadow .2s;
+}
+
+.role-option svg {
+  width: 24px;
+  height: 24px;
+}
+
+.role-option:hover {
+  border-color: var(--blue-400);
+  color: var(--blue-500);
+  background: var(--blue-50);
+}
+
+.role-option.selected {
+  border-color: var(--blue-500);
+  background: var(--blue-50);
+  color: var(--blue-600);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .10);
+}
+
+/* ── VALIDATION STATES ───────────────────────────────────── */
+.err-msg {
+  font-size: 11.5px;
+  color: var(--error);
+  display: none;
+  margin-top: 2px;
+}
+
+.field.invalid input,
+.field.invalid select {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, .08);
+}
+
+.field.invalid .err-msg {
+  display: block;
+}
+
+.field.valid input {
+  border-color: var(--success);
+}
+
+/* ── PASSWORD STRENGTH BAR ───────────────────────────────── */
+.strength-bar {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.strength-bar span {
+  flex: 1;
+  height: 3px;
+  border-radius: 4px;
+  background: var(--gray-200);
+  transition: background .3s;
+}
+
+.strength-label {
+  font-size: 11px;
+  color: var(--gray-400);
+  margin-top: 3px;
+}
+
+/* ── SUBMIT BUTTON ───────────────────────────────────────── */
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--blue-500);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: .3px;
+  transition: background .2s, box-shadow .2s, transform .1s;
+  margin-top: 4px;
+}
+
+.submit-btn:hover {
+  background: var(--blue-600);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, .30);
+}
+
+.submit-btn:active {
+  transform: scale(.98);
+}
+
+.submit-btn:disabled {
+  background: var(--blue-200);
+  cursor: not-allowed;
+}
+
+/* ── TOAST NOTIFICATION ──────────────────────────────────── */
+#toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: var(--blue-800);
+  color: var(--white);
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s, transform .3s;
+  z-index: 9999;
+  white-space: nowrap;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#toast.error   { background: var(--error); }
+#toast.success { background: var(--success); }
+
+/* ── DASHBOARD VIEW ──────────────────────────────────────── */
+#dashboardView {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--gray-50);
+  flex-direction: column;
+}
+
+#dashboardView.show {
+  display: flex;
+}
+
+/* ── DASHBOARD NAV ───────────────────────────────────────── */
+.dash-nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--blue-100);
+  padding: 0 32px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 6px rgba(37, 99, 235, .07);
+}
+
+.dash-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dash-brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--blue-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.dash-brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.dash-brand-logo svg {
+  width: 20px;
+  height: 20px;
+  color: var(--white);
+}
+
+.dash-brand span {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--blue-800);
+}
+
+.dash-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--gray-500);
+}
+
+.dash-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--blue-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.logout-btn {
+  background: none;
+  border: 1.5px solid var(--blue-200);
+  color: var(--blue-600);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.logout-btn:hover {
+  background: var(--blue-50);
+}
+
+/* ── DASHBOARD BODY ──────────────────────────────────────── */
+.dash-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  gap: 24px;
+}
+
+.dash-greeting {
+  text-align: center;
+}
+
+.dash-greeting .role-badge {
+  display: inline-block;
+  background: var(--blue-100);
+  color: var(--blue-700);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 50px;
+  margin-bottom: 14px;
+}
+
+.dash-greeting h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 5vw, 40px);
+  font-weight: 700;
+  color: var(--blue-900);
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.dash-greeting h1 span {
+  color: var(--blue-500);
+}
+
+.dash-greeting p {
+  font-size: 14px;
+  color: var(--gray-400);
+}
+
+/* ── ANIMATIONS ──────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.portal-header {
+  animation: fadeUp .4s ease both;
+}
+
+.card {
+  animation: fadeUp .4s ease both;
+  animation-delay: .08s;
+}
+
+@keyframes dashIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+#dashboardView.show {
+  animation: dashIn .35s ease both;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 500px) {
+  .form-row  { grid-template-columns: 1fr; }
+  .panel     { padding: 22px 18px 28px; }
+  .card      { border-radius: 16px; }
+  .dash-nav  { padding: 0 16px; }
+}

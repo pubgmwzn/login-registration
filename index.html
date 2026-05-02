@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MPCI Portal</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════
+       DASHBOARD VIEW (hidden until login succeeds)
+  ════════════════════════════════════════════════════ -->
+  <div id="dashboardView">
+
+    <nav class="dash-nav">
+      <div class="dash-brand">
+        <div class="dash-brand-logo">
+          <img src="logo.png" alt="MPCI Logo" />
+        </div>
+        <span>MPCI Portal</span>
+      </div>
+
+      <div class="dash-user">
+        <div class="dash-avatar" id="dashAvatar">U</div>
+        <span id="dashUsername">User</span>
+        <button class="logout-btn" onclick="logout()">Log out</button>
+      </div>
+    </nav>
+
+    <div class="dash-body">
+      <div class="dash-greeting">
+        <div class="role-badge" id="dashRole">User</div>
+        <h1>Hello, <span id="dashName">there</span>! 👋</h1>
+        <p>Welcome to the MPCI Portal. You are successfully logged in.</p>
+      </div>
+
+
+    </div>
+
+  </div>
+  <!-- /dashboardView -->
+
+
+  <!-- ═══════════════════════════════════════════════════
+       PORTAL VIEW — Login & Register
+  ════════════════════════════════════════════════════ -->
+  <div class="portal-wrap" id="portalView">
+
+    <header class="portal-header">
+      <!-- Place your logo file (logo.png) in the same folder as index.html -->
+      <div class="logo-slot">
+        <img src="logo.png" alt="MPCI Logo" />
+      </div>
+
+      <h1 class="portal-title">MPCI Portal</h1>
+      <p class="portal-subtitle">Secure access to your account</p>
+    </header>
+
+    <div class="card">
+      <!-- Tab navigation -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('login', this)">Log In</button>
+        <button class="tab-btn"        onclick="switchTab('register', this)">Register</button>
+      </div>
+
+
+      <!-- ─────────────────────────────────────────────
+           LOGIN PANEL
+      ──────────────────────────────────────────────── -->
+      <div class="panel active" id="loginPanel">
+        <div class="panel-heading">
+          <h2>Welcome back</h2>
+          <p>Enter your credentials to access your account</p>
+        </div>
+
+        <form id="loginForm" class="form-grid" onsubmit="handleLogin(event)" novalidate>
+
+          <!-- Username or Email -->
+          <div class="field" id="l_identifier_field">
+            <label for="l_identifier">Username or Email</label>
+            <div class="input-wrap">
+              <input
+                type="text"
+                id="l_identifier"
+                placeholder="Enter username or email"
+                autocomplete="username"
+              />
+            </div>
+            <span class="err-msg">Please enter your username or email.</span>
+          </div>
+
+          <!-- Password -->
+          <div class="field" id="l_password_field">
+            <label for="l_password">Password</label>
+            <div class="input-wrap">
+              <input
+                type="password"
+                id="l_password"
+                class="has-eye"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+              />
+              <button
+                type="button"
+                class="eye-btn"
+                onclick="toggleEye('l_password', this)"
+                aria-label="Toggle password visibility"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <span class="err-msg">Please enter your password.</span>
+          </div>
+
+          <button type="submit" class="submit-btn">Log In</button>
+        </form>
+      </div>
+      <!-- /loginPanel -->
+
+
+      <!-- ─────────────────────────────────────────────
+           REGISTER PANEL
+      ──────────────────────────────────────────────── -->
+      <div class="panel" id="registerPanel">
+        <div class="panel-heading">
+          <h2>Create Account</h2>
+          <p>Fill in your details to register</p>
+        </div>
+
+        <form id="registerForm" class="form-grid" onsubmit="handleRegister(event)" novalidate>
+
+          <!-- First Name + Middle Name -->
+          <div class="form-row">
+            <div class="field" id="r_first_field">
+              <label for="r_first">First Name</label>
+              <div class="input-wrap">
+                <input type="text" id="r_first" placeholder="First name" />
+              </div>
+              <span class="err-msg">First name is required.</span>
+            </div>
+
+            <div class="field" id="r_middle_field">
+              <label for="r_middle">Middle Name</label>
+              <div class="input-wrap">
+                <input type="text" id="r_middle" placeholder="Middle name (optional)" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Last Name -->
+          <div class="field" id="r_last_field">
+            <label for="r_last">Last Name</label>
+            <div class="input-wrap">
+              <input type="text" id="r_last" placeholder="Last name" />
+            </div>
+            <span class="err-msg">Last name is required.</span>
+          </div>
+
+          <!-- Username -->
+          <div class="field" id="r_username_field">
+            <label for="r_username">Username</label>
+            <div class="input-wrap">
+              <input
+                type="text"
+                id="r_username"
+                placeholder="Choose a username"
+                autocomplete="username"
+              />
+            </div>
+            <span class="err-msg" id="r_username_err">Username is required.</span>
+          </div>
+
+          <!-- Email -->
+          <div class="field" id="r_email_field">
+            <label for="r_email">Email</label>
+            <div class="input-wrap">
+              <input type="email" id="r_email" placeholder="your@email.com" />
+            </div>
+            <span class="err-msg" id="r_email_err">Enter a valid email address.</span>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="field" id="r_phone_field">
+            <label for="r_phone">Phone Number</label>
+            <div class="input-wrap">
+              <input type="tel" id="r_phone" placeholder="+63 9XX XXX XXXX" />
+            </div>
+            <span class="err-msg">Phone number is required.</span>
+          </div>
+
+        <!-- Role -->
+        <div class="field" id="r_role_field">
+            <label>Role</label>
+            <div class="role-picker">
+              <button type="button" class="role-option" data-role="User" onclick="selectRole('User', this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span>User</span>
+              </button>
+            <button type="button" class="role-option" data-role="Admin" onclick="selectRole('Admin', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>Admin</span>
+            </button>
+            </div>
+          <input type="hidden" id="r_role" value="" />
+          <span class="err-msg">Please select a role.</span>
+        </div>
+
+          <!-- Password -->
+          <div class="field" id="r_pass_field">
+            <label for="r_pass">Password 👁</label>
+            <div class="input-wrap">
+              <input
+                type="password"
+                id="r_pass"
+                class="has-eye"
+                placeholder="Enter a password"
+              />
+              <button
+                type="button"
+                class="eye-btn"
+                onclick="toggleEye('r_pass', this)"
+                aria-label="Toggle password visibility"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <!-- Password strength indicator -->
+            <div class="strength-bar">
+              <span id="s1"></span>
+              <span id="s2"></span>
+              <span id="s3"></span>
+              <span id="s4"></span>
+            </div>
+            <div class="strength-label" id="strengthLabel"></div>
+            <span class="err-msg" id="r_pass_err">Password must be at least 8 characters.</span>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="field" id="r_confirm_field">
+            <label for="r_confirm">Confirm Password 👁</label>
+            <div class="input-wrap">
+              <input
+                type="password"
+                id="r_confirm"
+                class="has-eye"
+                placeholder="Re-enter your password"
+              />
+              <button
+                type="button"
+                class="eye-btn"
+                onclick="toggleEye('r_confirm', this)"
+                aria-label="Toggle confirm password visibility"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <span class="err-msg">Passwords do not match.</span>
+          </div>
+
+          <button type="submit" class="submit-btn">Create Account</button>
+        </form>
+      </div>
+      <!-- /registerPanel -->
+
+    </div>
+    <!-- /card -->
+  </div>
+  <!-- /portalView -->
+
+
+  <!-- Toast notification -->
+  <div id="toast"></div>
+
+  <!-- External JavaScript — loaded last so DOM is ready -->
+  <script src="app.js"></script>
+
+</body>
+</html>
